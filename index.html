@@ -26,22 +26,33 @@
     embedded
     arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
   >
+    <a-assets>
+      <a-asset-item id="myModel" src="worm.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- URL указывает на СГЕНЕРИРОВАННЫЕ файлы, без расширения -->
     <a-nft
       type="nft"
-      url="https://raw.githack.com/AR-js-org/AR.js/master/aframe/examples/image-tracking/nft/trex/trex-image/trex"
+      url="assets/worm"
       smooth="true"
       smoothCount="10"
       smoothTolerance=".01"
       smoothThreshold="5"
     >
       <a-entity
-        gltf-model="assets/background.glb"
-        scale="1 1 1"
+        gltf-model="#myModel"
+        scale="0.5 0.5 0.5"
         position="0 0 0">
       </a-entity>
     </a-nft>
 
     <a-entity camera></a-entity>
   </a-scene>
+
+  <script>
+    window.addEventListener('arjs-nft-loaded', function() {
+      document.querySelector('.arjs-loader').style.display = 'none';
+    });
+  </script>
 </body>
 </html>
